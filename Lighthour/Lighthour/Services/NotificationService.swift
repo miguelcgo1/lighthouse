@@ -39,12 +39,25 @@ final class NotificationService {
         }
     }
     
-    func scheduleHourlyNotifications(startHour: Int, endHour: Int) {
+    func scheduleNotifications(startHour: Int, endHour: Int, frequency: Int, quietBlocks: [QuietBlock]) {
         cancelAllNotifications()
         
-        for hour in startHour...endHour {
-            scheduleNotification(for: hour)
+        var hour = startHour
+        while hour <= endHour {
+            if !isQuietHour(hour, quietBlocks: quietBlocks) {
+                scheduleNotification(for: hour)
+            }
+            hour += frequency
         }
+    }
+    
+    private func isQuietHour(_ hour: Int, quietBlocks: [QuietBlock]) -> Bool {
+        for block in quietBlocks {
+            if hour >= block.startHour && hour < block.endHour {
+                return true
+            }
+        }
+        return false
     }
     
     private func scheduleNotification(for hour: Int) {

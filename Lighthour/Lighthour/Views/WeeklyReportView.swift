@@ -4,6 +4,8 @@ import SwiftData
 struct WeeklyReportView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var entries: [Entry]
+    @State private var showingAddEntry = false
+    @State private var entryToEdit: Entry?
     
     private var weekEntries: [Entry] {
         let calendar = Calendar.current
@@ -11,14 +13,16 @@ struct WeeklyReportView: View {
         return entries.filter { $0.timestamp >= startOfWeek }
     }
     
-    private var categoryHours: [(category: Category, hours: Int)] {
-        var hours: [Category: Int] = [:]
+    private var categoryHours: [(name: String, color: String, hours: Int)] {
+        var hours: [String: (color: String, count: Int)] = [:]
         for entry in weekEntries {
-            hours[entry.category, default: 0] += 1
+            if let existing = hours[entry.categoryName] {
+                hours[entry.categoryName] = (existing.color, existing.count + 1)
+            } else {
+                hours[entry.categoryName] = (entry.categoryColor, 1)
+            }
         }
-        return Category.allCases
-            .map { (category: $0, hours: hours[$0] ?? 0) }
-            .filter { $0.hours > 0 }
+        return hours.map { (name: $0.key, color: $0.value.color, hours: $0.value.count) }
             .sorted { $0.hours > $1.hours }
     }
     
@@ -37,24 +41,38 @@ struct WeeklyReportView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 32) {
-                // Header
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("This Week")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .textCase(.uppercase)
-                        .tracking(0.5)
+                // Header with add button
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("This Week")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(.secondary)
+                            .textCase(.uppercase)
+                            .tracking(0.5)
+                        
+                        Text("\(totalHours)h")
+                            .font(.system(size: 48, weight: .light, design: .default))
+                    }
                     
-                    Text("\(totalHours)h")
-                        .font(.system(size: 48, weight: .light, design: .default))
+                    Spacer()
+                    
+                    Button {
+                        showingAddEntry = true
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 18, weight: .light))
+                            .foregroundStyle(.primary)
+                            .frame(width: 36, height: 36)
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.top, 20)
                 
                 // Category breakdown
                 if !categoryHours.isEmpty {
                     VStack(alignment: .leading, spacing: 16) {
-                        ForEach(categoryHours, id: \.category) { item in
-                            CategoryRow(category: item.category, hours: item.hours, total: totalHours)
+                        ForEach(categoryHours, id: \.name) { item in
+                            CategoryBarRow(name: item.name, colorName: item.color, hours: item.hours, total: totalHours)
                         }
                     }
                 }
@@ -63,7 +81,11 @@ struct WeeklyReportView: View {
                 if !entriesByDay.isEmpty {
                     VStack(alignment: .leading, spacing: 24) {
                         ForEach(entriesByDay, id: \.date) { day in
-                            DaySectionView(date: day.date, entries: day.entries)
+                            DaySectionView(date: day.date, entries: day.entries, onEdit: { entry in
+                                entryToEdit = entry
+                            }, onDelete: { entry in
+                                modelContext.delete(entry)
+                            })
                         }
                     }
                 } else {
@@ -80,11 +102,18 @@ struct WeeklyReportView: View {
             .padding(.bottom, 20)
         }
         .background(Color(.systemBackground))
+        .sheet(isPresented: $showingAddEntry) {
+            EditEntrySheet()
+        }
+        .sheet(item: $entryToEdit) { entry in
+            EditEntrySheet(entry: entry)
+        }
     }
 }
 
-struct CategoryRow: View {
-    let category: Category
+struct CategoryBarRow: View {
+    let name: String
+    let colorName: String
     let hours: Int
     let total: Int
     
@@ -92,10 +121,24 @@ struct CategoryRow: View {
         total > 0 ? Double(hours) / Double(total) : 0
     }
     
+    private var color: Color {
+        switch colorName {
+        case "blue": return .blue
+        case "purple": return .purple
+        case "green": return .green
+        case "orange": return .orange
+        case "yellow": return .yellow
+        case "pink": return .pink
+        case "red": return .red
+        case "cyan": return .cyan
+        default: return .gray
+        }
+    }
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(category.rawValue)
+                Text(name)
                     .font(.system(size: 14))
                 Spacer()
                 Text("\(hours)h")
@@ -109,7 +152,7 @@ struct CategoryRow: View {
                     .frame(height: 3)
                     .overlay(alignment: .leading) {
                         Rectangle()
-                            .fill(Color.primary.opacity(0.6))
+                            .fill(color.opacity(0.8))
                             .frame(width: geo.size.width * percentage, height: 3)
                     }
             }
@@ -121,6 +164,8 @@ struct CategoryRow: View {
 struct DaySectionView: View {
     let date: Date
     let entries: [Entry]
+    let onEdit: (Entry) -> Void
+    let onDelete: (Entry) -> Void
     
     private var dateString: String {
         let formatter = DateFormatter()
@@ -143,7 +188,7 @@ struct DaySectionView: View {
             
             VStack(spacing: 0) {
                 ForEach(entries, id: \.id) { entry in
-                    EntryRowView(entry: entry)
+                    EntryRowView(entry: entry, onEdit: onEdit, onDelete: onDelete)
                     if entry.id != entries.last?.id {
                         Divider()
                             .padding(.leading, 48)
@@ -156,6 +201,8 @@ struct DaySectionView: View {
 
 struct EntryRowView: View {
     let entry: Entry
+    let onEdit: (Entry) -> Void
+    let onDelete: (Entry) -> Void
     
     private var timeString: String {
         let formatter = DateFormatter()
@@ -175,7 +222,7 @@ struct EntryRowView: View {
                     .font(.system(size: 15))
                     .lineLimit(2)
                 
-                Text(entry.category.rawValue)
+                Text(entry.categoryName)
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
@@ -183,10 +230,20 @@ struct EntryRowView: View {
             Spacer()
         }
         .padding(.vertical, 8)
+        .contentShape(Rectangle())
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button("Delete", role: .destructive) {
+                onDelete(entry)
+            }
+            Button("Edit") {
+                onEdit(entry)
+            }
+            .tint(.gray)
+        }
     }
 }
 
 #Preview {
     WeeklyReportView()
-        .modelContainer(for: [Entry.self, Settings.self], inMemory: true)
+        .modelContainer(for: [Entry.self, Settings.self, CustomCategory.self], inMemory: true)
 }

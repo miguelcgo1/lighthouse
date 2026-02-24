@@ -96,7 +96,7 @@ final class GoogleCalendarService: NSObject, ObservableObject {
         title: String,
         description: String,
         startDate: Date,
-        category: Category,
+        categoryName: String,
         calendarId: String
     ) async -> Bool {
         guard let accessToken = accessToken else { return false }
@@ -111,7 +111,7 @@ final class GoogleCalendarService: NSObject, ObservableObject {
             "description": description,
             "start": ["dateTime": formatter.string(from: startDate)],
             "end": ["dateTime": formatter.string(from: endDate)],
-            "colorId": colorIdForCategory(category)
+            "colorId": colorIdForCategoryName(categoryName)
         ]
         
         let url = URL(string: "https://www.googleapis.com/calendar/v3/calendars/\(calendarId)/events")!
@@ -170,14 +170,13 @@ final class GoogleCalendarService: NSObject, ObservableObject {
         return nil
     }
     
-    private func colorIdForCategory(_ category: Category) -> String {
-        switch category {
-        case .work: return "1"
-        case .sideProjects: return "3"
-        case .selfDevelopment: return "2"
-        case .fitnessHealth: return "6"
-        case .friendsFamily: return "5"
-        case .girlfriend: return "4"
-        }
+    private func colorIdForCategoryName(_ name: String) -> String {
+        let lowercased = name.lowercased()
+        if lowercased.contains("work") { return "1" }
+        if lowercased.contains("project") { return "3" }
+        if lowercased.contains("development") || lowercased.contains("learn") { return "2" }
+        if lowercased.contains("fitness") || lowercased.contains("health") { return "6" }
+        if lowercased.contains("friend") || lowercased.contains("family") { return "5" }
+        return "4"
     }
 }

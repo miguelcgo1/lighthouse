@@ -8,25 +8,30 @@ struct ContentView: View {
             TabView(selection: $selectedTab) {
                 WeeklyReportView()
                     .tag(0)
-                SettingsView()
+                AnalyticsView()
                     .tag(1)
-                ChatView()
+                SettingsView()
                     .tag(2)
+                ChatView()
+                    .tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             
             HStack(spacing: 0) {
-                TabButton(title: "This Week", isSelected: selectedTab == 0) {
+                TabButton(title: "Home", isSelected: selectedTab == 0) {
                     selectedTab = 0
                 }
-                TabButton(title: "Settings", isSelected: selectedTab == 1) {
+                TabButton(title: "Analytics", isSelected: selectedTab == 1) {
                     selectedTab = 1
                 }
-                TabButton(title: "Ask", isSelected: selectedTab == 2) {
+                TabButton(title: "Settings", isSelected: selectedTab == 2) {
                     selectedTab = 2
                 }
+                TabButton(title: "Ask", isSelected: selectedTab == 3) {
+                    selectedTab = 3
+                }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .background(Color(.systemBackground))
         }
@@ -41,7 +46,7 @@ struct TabButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14, weight: isSelected ? .medium : .regular))
+                .font(.system(size: 13, weight: isSelected ? .medium : .regular))
                 .foregroundStyle(isSelected ? .primary : .secondary)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)

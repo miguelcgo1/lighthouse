@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import SwiftUI
 
 @Model
 final class Entry {
@@ -8,7 +9,8 @@ final class Entry {
     var rawText: String
     var summary: String?
     var calendarTitle: String?
-    var category: Category
+    var categoryName: String
+    var categoryColor: String
     var isSyncedToCalendar: Bool
     var isProcessedByLLM: Bool
     
@@ -17,7 +19,8 @@ final class Entry {
         rawText: String,
         summary: String? = nil,
         calendarTitle: String? = nil,
-        category: Category = .work,
+        categoryName: String = "Work",
+        categoryColor: String = "blue",
         isSyncedToCalendar: Bool = false,
         isProcessedByLLM: Bool = false
     ) {
@@ -26,7 +29,8 @@ final class Entry {
         self.rawText = rawText
         self.summary = summary
         self.calendarTitle = calendarTitle
-        self.category = category
+        self.categoryName = categoryName
+        self.categoryColor = categoryColor
         self.isSyncedToCalendar = isSyncedToCalendar
         self.isProcessedByLLM = isProcessedByLLM
     }
@@ -38,35 +42,18 @@ final class Entry {
         let end = Calendar.current.date(byAdding: .hour, value: 1, to: start)!
         return "\(formatter.string(from: start)) - \(formatter.string(from: end))"
     }
-}
-
-enum Category: String, Codable, CaseIterable {
-    case work = "Work"
-    case sideProjects = "Side Projects"
-    case selfDevelopment = "Self Development"
-    case fitnessHealth = "Fitness & Health"
-    case friendsFamily = "Friends & Family"
-    case girlfriend = "Girlfriend"
     
-    var color: String {
-        switch self {
-        case .work: return "blue"
-        case .sideProjects: return "purple"
-        case .selfDevelopment: return "green"
-        case .fitnessHealth: return "orange"
-        case .friendsFamily: return "yellow"
-        case .girlfriend: return "pink"
-        }
-    }
-    
-    var systemColor: String {
-        switch self {
-        case .work: return "systemBlue"
-        case .sideProjects: return "systemPurple"
-        case .selfDevelopment: return "systemGreen"
-        case .fitnessHealth: return "systemOrange"
-        case .friendsFamily: return "systemYellow"
-        case .girlfriend: return "systemPink"
+    var color: Color {
+        switch categoryColor {
+        case "blue": return .blue
+        case "purple": return .purple
+        case "green": return .green
+        case "orange": return .orange
+        case "yellow": return .yellow
+        case "pink": return .pink
+        case "red": return .red
+        case "cyan": return .cyan
+        default: return .gray
         }
     }
 }

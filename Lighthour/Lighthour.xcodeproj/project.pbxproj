@@ -20,6 +20,9 @@
 		011 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114 /* SignInView.swift */; };
 		012 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112 /* AppDelegate.swift */; };
 		013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113 /* Assets.xcassets */; };
+		014 /* CustomCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115 /* CustomCategory.swift */; };
+		015 /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116 /* AnalyticsView.swift */; };
+		016 /* EditEntrySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117 /* EditEntrySheet.swift */; };
 		49699A2E2F4D8D290021E45B /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A2D2F4D8D290021E45B /* Config.swift */; };
 		49699A302F4D8D730021E45B /* AppleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A2F2F4D8D730021E45B /* AppleCalendarService.swift */; };
 		49699A322F4D8D790021E45B /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A312F4D8D790021E45B /* AuthService.swift */; };
@@ -41,6 +44,9 @@
 		112 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		113 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		114 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		115 /* CustomCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCategory.swift; sourceTree = "<group>"; };
+		116 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
+		117 /* EditEntrySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEntrySheet.swift; sourceTree = "<group>"; };
 		49699A2D2F4D8D290021E45B /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		49699A2F2F4D8D730021E45B /* AppleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleCalendarService.swift; sourceTree = "<group>"; };
 		49699A312F4D8D790021E45B /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
@@ -95,6 +101,7 @@
 			children = (
 				103 /* Entry.swift */,
 				104 /* Settings.swift */,
+				115 /* CustomCategory.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -106,6 +113,8 @@
 				106 /* SettingsView.swift */,
 				107 /* ChatView.swift */,
 				114 /* SignInView.swift */,
+				116 /* AnalyticsView.swift */,
+				117 /* EditEntrySheet.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -212,6 +221,9 @@
 				009 /* KeychainService.swift in Sources */,
 				010 /* LLMService.swift in Sources */,
 				011 /* SignInView.swift in Sources */,
+				014 /* CustomCategory.swift in Sources */,
+				015 /* AnalyticsView.swift in Sources */,
+				016 /* EditEntrySheet.swift in Sources */,
 				49699A322F4D8D790021E45B /* AuthService.swift in Sources */,
 				49699A342F4D8D850021E45B /* GoogleCalendarService.swift in Sources */,
 				012 /* AppDelegate.swift in Sources */,

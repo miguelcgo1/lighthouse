@@ -9,9 +9,21 @@ struct LighthourApp: App {
     
     init() {
         do {
-            modelContainer = try ModelContainer(for: Entry.self, Settings.self)
+            let schema = Schema([Entry.self, Settings.self, CustomCategory.self, QuietBlock.self])
+            let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+            modelContainer = try ModelContainer(for: schema, configurations: [config])
         } catch {
-            fatalError("Failed to initialize ModelContainer: \(error)")
+            // If migration fails, delete old data and start fresh
+            let url = URL.applicationSupportDirectory.appending(path: "default.store")
+            try? FileManager.default.removeItem(at: url)
+            
+            do {
+                let schema = Schema([Entry.self, Settings.self, CustomCategory.self, QuietBlock.self])
+                let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+                modelContainer = try ModelContainer(for: schema, configurations: [config])
+            } catch {
+                fatalError("Failed to initialize ModelContainer: \(error)")
+            }
         }
     }
     

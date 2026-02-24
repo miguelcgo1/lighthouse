@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 final class LLMService {
     static let shared = LLMService()
@@ -9,17 +10,22 @@ final class LLMService {
     
     struct LLMResponse {
         let summary: String
-        let category: Category
+        let categoryName: String
         let calendarTitle: String
     }
     
-    func processEntry(rawText: String) async -> LLMResponse? {
+    struct ToolCall {
+        let name: String
+        let parameters: [String: Any]
+    }
+    
+    func processEntry(rawText: String, categories: [CustomCategory]) async -> LLMResponse? {
         let apiKey = Config.claudeAPIKey
         guard !apiKey.isEmpty, apiKey != "YOUR_API_KEY_HERE" else {
             return nil
         }
         
-        let categories = Category.allCases.map { $0.rawValue }.joined(separator: ", ")
+        let categoryNames = categories.map { $0.name }.joined(separator: ", ")
         
         let prompt = """
         The user logged what they did in the last hour: "\(rawText)"
@@ -27,7 +33,7 @@ final class LLMService {
         Respond with JSON only, no other text:
         {
           "summary": "1-2 sentence summary of the activity",
-          "category": "exactly one of: \(categories)",
+          "category": "exactly one of: \(categoryNames)",
           "calendarTitle": "3-6 word title for calendar"
         }
         """
@@ -44,29 +50,39 @@ final class LLMService {
             return nil
         }
         
-        return parseResponse(result)
+        return parseProcessResponse(result, categories: categories)
     }
     
-    func chat(query: String, entries: [Entry]) async -> String {
+    func chat(query: String, entries: [Entry], categories: [CustomCategory]) async -> ChatResponse {
         let apiKey = Config.claudeAPIKey
         guard !apiKey.isEmpty, apiKey != "YOUR_API_KEY_HERE" else {
-            return "API key not configured."
+            return ChatResponse(message: "API key not configured.", toolCall: nil)
         }
         
-        let entriesText = entries.prefix(100).map { entry in
+        let entriesText = entries.prefix(100).enumerated().map { index, entry in
             let formatter = DateFormatter()
-            formatter.dateFormat = "EEE HH:mm"
-            return "[\(formatter.string(from: entry.timestamp))] \(entry.category.rawValue): \(entry.summary ?? entry.rawText)"
+            formatter.dateFormat = "EEE MMM d HH:mm"
+            return "[\(index)] \(formatter.string(from: entry.timestamp)) | \(entry.categoryName): \(entry.summary ?? entry.rawText)"
         }.joined(separator: "\n")
         
+        let categoryNames = categories.map { $0.name }.joined(separator: ", ")
+        
         let prompt = """
-        Here are the user's time entries:
+        You are a time tracking assistant. Here are the user's time entries (with index numbers):
         
         \(entriesText.isEmpty ? "No entries yet." : entriesText)
         
-        User question: \(query)
+        Available categories: \(categoryNames)
         
-        Answer concisely based on the data above.
+        User: \(query)
+        
+        If the user wants to edit an entry, respond with JSON:
+        {"action": "edit", "index": <entry_index>, "newCategory": "<category_name>", "newText": "<optional_new_text>"}
+        
+        If the user wants to delete an entry, respond with JSON:
+        {"action": "delete", "index": <entry_index>}
+        
+        Otherwise, just respond with a helpful text answer about their time data.
         """
         
         let body: [String: Any] = [
@@ -78,10 +94,10 @@ final class LLMService {
         ]
         
         guard let result = await callAPI(body: body, apiKey: apiKey) else {
-            return "Failed to get response. Check your API key."
+            return ChatResponse(message: "Failed to get response. Check your API key.", toolCall: nil)
         }
         
-        return result
+        return parseChatResponse(result)
     }
     
     private func callAPI(body: [String: Any], apiKey: String) async -> String? {
@@ -107,7 +123,7 @@ final class LLMService {
         }
     }
     
-    private func parseResponse(_ text: String) -> LLMResponse? {
+    private func parseProcessResponse(_ text: String, categories: [CustomCategory]) -> LLMResponse? {
         guard let data = text.data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: String],
               let summary = json["summary"],
@@ -116,8 +132,38 @@ final class LLMService {
             return nil
         }
         
-        let category = Category.allCases.first { $0.rawValue.lowercased() == categoryStr.lowercased() } ?? .work
+        let categoryName = categories.first { $0.name.lowercased() == categoryStr.lowercased() }?.name ?? categories.first?.name ?? "Work"
         
-        return LLMResponse(summary: summary, category: category, calendarTitle: calendarTitle)
+        return LLMResponse(summary: summary, categoryName: categoryName, calendarTitle: calendarTitle)
     }
+    
+    private func parseChatResponse(_ text: String) -> ChatResponse {
+        // Try to parse as JSON action
+        if let data = text.data(using: .utf8),
+           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let action = json["action"] as? String {
+            
+            let toolCall = ToolCall(name: action, parameters: json)
+            
+            switch action {
+            case "edit":
+                if let index = json["index"] as? Int {
+                    return ChatResponse(message: "Editing entry \(index)...", toolCall: toolCall)
+                }
+            case "delete":
+                if let index = json["index"] as? Int {
+                    return ChatResponse(message: "Deleting entry \(index)...", toolCall: toolCall)
+                }
+            default:
+                break
+            }
+        }
+        
+        return ChatResponse(message: text, toolCall: nil)
+    }
+}
+
+struct ChatResponse {
+    let message: String
+    let toolCall: LLMService.ToolCall?
 }

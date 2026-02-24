@@ -45,12 +45,19 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         let hour = calendar.component(.hour, from: now)
         let entryTime = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: now)!
         
+        // Get categories
+        let categoriesDescriptor = FetchDescriptor<CustomCategory>(sortBy: [SortDescriptor(\.sortOrder)])
+        let categories = (try? context.fetch(categoriesDescriptor)) ?? []
+        
         let entry = Entry(timestamp: entryTime, rawText: rawText)
         context.insert(entry)
         
-        if let result = await LLMService.shared.processEntry(rawText: rawText) {
+        if let result = await LLMService.shared.processEntry(rawText: rawText, categories: categories) {
             entry.summary = result.summary
-            entry.category = result.category
+            entry.categoryName = result.categoryName
+            if let cat = categories.first(where: { $0.name == result.categoryName }) {
+                entry.categoryColor = cat.colorName
+            }
             entry.calendarTitle = result.calendarTitle
             entry.isProcessedByLLM = true
         }
@@ -77,7 +84,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                     title: entry.calendarTitle ?? entry.rawText,
                     description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
                     startDate: entry.timestamp,
-                    category: entry.category,
+                    categoryName: entry.categoryName,
                     calendarId: calendarId
                 )
             }
@@ -87,7 +94,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                     title: entry.calendarTitle ?? entry.rawText,
                     description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
                     startDate: entry.timestamp,
-                    category: entry.category,
+                    categoryName: entry.categoryName,
                     calendarId: calendarId
                 )
             }

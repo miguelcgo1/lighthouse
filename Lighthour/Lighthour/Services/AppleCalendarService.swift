@@ -52,7 +52,7 @@ final class AppleCalendarService {
         title: String,
         description: String,
         startDate: Date,
-        category: Category,
+        categoryName: String,
         calendarId: String
     ) -> Bool {
         guard let calendar = eventStore.calendar(withIdentifier: calendarId) else {

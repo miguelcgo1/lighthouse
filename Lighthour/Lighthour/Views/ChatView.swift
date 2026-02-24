@@ -9,12 +9,14 @@ struct ChatMessage: Identifiable {
     enum Role {
         case user
         case assistant
+        case system
     }
 }
 
 struct ChatView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var entries: [Entry]
+    @Query(sort: \Entry.timestamp, order: .reverse) private var entries: [Entry]
+    @Query(sort: \CustomCategory.sortOrder) private var categories: [CustomCategory]
     
     @State private var messages: [ChatMessage] = []
     @State private var inputText: String = ""
@@ -43,7 +45,7 @@ struct ChatView: View {
             
             VStack(alignment: .leading, spacing: 8) {
                 suggestionButton("What did I do most this week?")
-                suggestionButton("Break down Tuesday")
+                suggestionButton("Change my last entry to Work")
                 suggestionButton("Time with friends vs work?")
             }
             
@@ -138,12 +140,53 @@ struct ChatView: View {
         isLoading = true
         
         Task {
-            let response = await LLMService.shared.chat(query: query, entries: Array(entries))
+            let response = await LLMService.shared.chat(query: query, entries: Array(entries), categories: Array(categories))
             await MainActor.run {
-                let assistantMessage = ChatMessage(role: .assistant, content: response)
+                // Handle tool calls
+                if let toolCall = response.toolCall {
+                    executeToolCall(toolCall)
+                }
+                
+                let assistantMessage = ChatMessage(role: .assistant, content: response.message)
                 messages.append(assistantMessage)
                 isLoading = false
             }
+        }
+    }
+    
+    private func executeToolCall(_ toolCall: LLMService.ToolCall) {
+        switch toolCall.name {
+        case "edit":
+            if let index = toolCall.parameters["index"] as? Int, index < entries.count {
+                let entry = entries[index]
+                
+                if let newCategory = toolCall.parameters["newCategory"] as? String {
+                    entry.categoryName = newCategory
+                    if let cat = categories.first(where: { $0.name.lowercased() == newCategory.lowercased() }) {
+                        entry.categoryColor = cat.colorName
+                    }
+                }
+                
+                if let newText = toolCall.parameters["newText"] as? String, !newText.isEmpty {
+                    entry.rawText = newText
+                    entry.summary = nil
+                }
+                
+                let systemMsg = ChatMessage(role: .system, content: "Entry updated successfully.")
+                messages.append(systemMsg)
+            }
+            
+        case "delete":
+            if let index = toolCall.parameters["index"] as? Int, index < entries.count {
+                let entry = entries[index]
+                modelContext.delete(entry)
+                
+                let systemMsg = ChatMessage(role: .system, content: "Entry deleted.")
+                messages.append(systemMsg)
+            }
+            
+        default:
+            break
         }
     }
 }
@@ -153,7 +196,7 @@ struct MessageRow: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(message.role == .user ? "You" : "Lighthour")
+            Text(labelForRole(message.role))
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
@@ -161,11 +204,20 @@ struct MessageRow: View {
             
             Text(message.content)
                 .font(.system(size: 15))
+                .foregroundStyle(message.role == .system ? .secondary : .primary)
+        }
+    }
+    
+    private func labelForRole(_ role: ChatMessage.Role) -> String {
+        switch role {
+        case .user: return "You"
+        case .assistant: return "Lighthour"
+        case .system: return "System"
         }
     }
 }
 
 #Preview {
     ChatView()
-        .modelContainer(for: [Entry.self, Settings.self], inMemory: true)
+        .modelContainer(for: [Entry.self, Settings.self, CustomCategory.self], inMemory: true)
 }
