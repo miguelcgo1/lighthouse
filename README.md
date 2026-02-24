@@ -20,13 +20,13 @@ A minimal time-tracking iOS app with AI-powered categorization and journaling.
 ## Setup
 
 1. Clone the repository
-2. Open `Lighthouse/Lighthouse.xcodeproj` in Xcode
-3. Add your Claude API key in `Lighthouse/Config.swift`
+2. Open `app/Lighthouse.xcodeproj` in Xcode
+3. Add your Claude API key in `app/Config.swift`
 4. Build and run on your device or simulator
 
 ## Configuration
 
-Edit `Lighthouse/Config.swift` to add your API key:
+Edit `app/Config.swift` to add your API key:
 
 ```swift
 enum Config {
