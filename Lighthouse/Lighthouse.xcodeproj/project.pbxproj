@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B001 /* LighthourApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* LighthourApp.swift */; };
+		B001 /* LighthouseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* LighthouseApp.swift */; };
 		B002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002 /* ContentView.swift */; };
 		B003 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003 /* AppDelegate.swift */; };
 		B004 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004 /* Config.swift */; };
@@ -34,8 +34,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		F000 /* Lighthour.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lighthour.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		F001 /* LighthourApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LighthourApp.swift; sourceTree = "<group>"; };
+		F000 /* Lighthouse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lighthouse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F001 /* LighthouseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LighthouseApp.swift; sourceTree = "<group>"; };
 		F002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F003 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		F004 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
@@ -80,10 +80,10 @@
 			);
 			sourceTree = "<group>";
 		};
-		G001 /* Lighthour */ = {
+		G001 /* Lighthouse */ = {
 			isa = PBXGroup;
 			children = (
-				F001 /* LighthourApp.swift */,
+				F001 /* LighthouseApp.swift */,
 				F002 /* ContentView.swift */,
 				F003 /* AppDelegate.swift */,
 				F004 /* Config.swift */,
@@ -92,13 +92,13 @@
 				G005 /* Services */,
 				F024 /* Assets.xcassets */,
 			);
-			path = Lighthour;
+			path = Lighthouse;
 			sourceTree = "<group>";
 		};
 		G002 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F000 /* Lighthour.app */,
+				F000 /* Lighthouse.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -146,9 +146,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		T000 /* Lighthour */ = {
+		T000 /* Lighthouse */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C000 /* Build configuration list for PBXNativeTarget "Lighthour" */;
+			buildConfigurationList = C000 /* Build configuration list for PBXNativeTarget "Lighthouse" */;
 			buildPhases = (
 				PBXSources /* Sources */,
 				PBXFrameworks /* Frameworks */,
@@ -158,9 +158,9 @@
 			);
 			dependencies = (
 			);
-			name = Lighthour;
-			productName = Lighthour;
-			productReference = F000 /* Lighthour.app */;
+			name = Lighthouse;
+			productName = Lighthouse;
+			productReference = F000 /* Lighthouse.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -178,7 +178,7 @@
 					};
 				};
 			};
-			buildConfigurationList = C001 /* Build configuration list for PBXProject "Lighthour" */;
+			buildConfigurationList = C001 /* Build configuration list for PBXProject "Lighthouse" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -191,7 +191,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				T000 /* Lighthour */,
+				T000 /* Lighthouse */,
 			);
 		};
 /* End PBXProject section */
@@ -212,7 +212,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B001 /* LighthourApp.swift in Sources */,
+				B001 /* LighthouseApp.swift in Sources */,
 				B002 /* ContentView.swift in Sources */,
 				B003 /* AppDelegate.swift in Sources */,
 				B004 /* Config.swift in Sources */,
@@ -429,7 +429,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C000 /* Build configuration list for PBXNativeTarget "Lighthour" */ = {
+		C000 /* Build configuration list for PBXNativeTarget "Lighthouse" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				BC02 /* Debug */,
@@ -438,7 +438,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C001 /* Build configuration list for PBXProject "Lighthour" */ = {
+		C001 /* Build configuration list for PBXProject "Lighthouse" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				BC00 /* Debug */,

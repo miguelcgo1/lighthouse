@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct LighthourApp: App {
+struct LighthouseApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     
     let modelContainer: ModelContainer
