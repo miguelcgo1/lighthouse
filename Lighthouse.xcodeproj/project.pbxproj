@@ -92,7 +92,6 @@
 				G005 /* Services */,
 				F024 /* Assets.xcassets */,
 			);
-			path = Lighthouse;
 			sourceTree = "<group>";
 		};
 		G002 /* Products */ = {
