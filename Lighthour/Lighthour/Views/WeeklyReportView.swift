@@ -204,6 +204,9 @@ struct EntryRowView: View {
     let onEdit: (Entry) -> Void
     let onDelete: (Entry) -> Void
     
+    @State private var offset: CGFloat = 0
+    @State private var showingActions = false
+    
     private var timeString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
@@ -211,35 +214,81 @@ struct EntryRowView: View {
     }
     
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Text(timeString)
-                .font(.system(size: 13, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .frame(width: 36, alignment: .leading)
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.summary ?? entry.rawText)
-                    .font(.system(size: 15))
-                    .lineLimit(2)
+        ZStack(alignment: .trailing) {
+            // Action buttons (revealed on swipe)
+            HStack(spacing: 0) {
+                Spacer()
                 
-                Text(entry.categoryName)
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                Button {
+                    onEdit(entry)
+                    withAnimation { offset = 0 }
+                } label: {
+                    Image(systemName: "pencil")
+                        .foregroundStyle(.white)
+                        .frame(width: 60, height: 50)
+                        .background(Color.gray)
+                }
+                
+                Button {
+                    onDelete(entry)
+                } label: {
+                    Image(systemName: "trash")
+                        .foregroundStyle(.white)
+                        .frame(width: 60, height: 50)
+                        .background(Color.red)
+                }
             }
             
-            Spacer()
-        }
-        .padding(.vertical, 8)
-        .contentShape(Rectangle())
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button("Delete", role: .destructive) {
-                onDelete(entry)
+            // Main content
+            HStack(alignment: .top, spacing: 12) {
+                Text(timeString)
+                    .font(.system(size: 13, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 36, alignment: .leading)
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(entry.summary ?? entry.rawText)
+                        .font(.system(size: 15))
+                        .lineLimit(2)
+                    
+                    Text(entry.categoryName)
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                }
+                
+                Spacer()
             }
-            Button("Edit") {
-                onEdit(entry)
+            .padding(.vertical, 8)
+            .background(Color(.systemBackground))
+            .offset(x: offset)
+            .gesture(
+                DragGesture()
+                    .onChanged { value in
+                        if value.translation.width < 0 {
+                            offset = max(value.translation.width, -120)
+                        } else if offset < 0 {
+                            offset = min(0, offset + value.translation.width)
+                        }
+                    }
+                    .onEnded { value in
+                        withAnimation(.spring(response: 0.3)) {
+                            if value.translation.width < -60 {
+                                offset = -120
+                            } else {
+                                offset = 0
+                            }
+                        }
+                    }
+            )
+            .onTapGesture {
+                if offset < 0 {
+                    withAnimation { offset = 0 }
+                } else {
+                    onEdit(entry)
+                }
             }
-            .tint(.gray)
         }
+        .clipped()
     }
 }
 

@@ -5,7 +5,7 @@ final class AppleCalendarService {
     static let shared = AppleCalendarService()
     
     private let eventStore = EKEventStore()
-    private let calendarName = "Lighthour"
+    private let calendarName = "Lighthouse"
     
     private init() {}
     

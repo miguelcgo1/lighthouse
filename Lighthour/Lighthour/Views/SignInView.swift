@@ -9,7 +9,7 @@ struct SignInView: View {
             Spacer()
             
             VStack(spacing: 8) {
-                Text("Lighthour")
+                Text("Lighthouse")
                     .font(.system(size: 32, weight: .light))
                 
                 Text("Track where your time goes")

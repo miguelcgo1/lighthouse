@@ -9,7 +9,7 @@ struct LighthourApp: App {
     
     init() {
         do {
-            let schema = Schema([Entry.self, Settings.self, CustomCategory.self, QuietBlock.self])
+            let schema = Schema([Entry.self, Settings.self, CustomCategory.self, QuietBlock.self, JournalEntry.self])
             let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
             modelContainer = try ModelContainer(for: schema, configurations: [config])
         } catch {
@@ -18,7 +18,7 @@ struct LighthourApp: App {
             try? FileManager.default.removeItem(at: url)
             
             do {
-                let schema = Schema([Entry.self, Settings.self, CustomCategory.self, QuietBlock.self])
+                let schema = Schema([Entry.self, Settings.self, CustomCategory.self, QuietBlock.self, JournalEntry.self])
                 let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
                 modelContainer = try ModelContainer(for: schema, configurations: [config])
             } catch {

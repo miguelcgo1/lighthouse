@@ -39,15 +39,28 @@ final class NotificationService {
         }
     }
     
-    func scheduleNotifications(startHour: Int, endHour: Int, frequency: Int, quietBlocks: [QuietBlock]) {
+    func scheduleNotifications(startHour: Int, endHour: Int, frequencyMinutes: Int, quietBlocks: [QuietBlock]) {
         cancelAllNotifications()
         
-        var hour = startHour
-        while hour <= endHour {
+        // Calculate all notification times based on minute intervals
+        let calendar = Calendar.current
+        let today = Date()
+        
+        // Start from startHour:00
+        guard var currentTime = calendar.date(bySettingHour: startHour, minute: 0, second: 0, of: today) else { return }
+        let endTime = calendar.date(bySettingHour: endHour, minute: 59, second: 59, of: today)!
+        
+        var notificationIndex = 0
+        while currentTime <= endTime {
+            let hour = calendar.component(.hour, from: currentTime)
+            let minute = calendar.component(.minute, from: currentTime)
+            
             if !isQuietHour(hour, quietBlocks: quietBlocks) {
-                scheduleNotification(for: hour)
+                scheduleNotification(hour: hour, minute: minute, index: notificationIndex)
+                notificationIndex += 1
             }
-            hour += frequency
+            
+            currentTime = calendar.date(byAdding: .minute, value: frequencyMinutes, to: currentTime)!
         }
     }
     
@@ -60,20 +73,20 @@ final class NotificationService {
         return false
     }
     
-    private func scheduleNotification(for hour: Int) {
+    private func scheduleNotification(hour: Int, minute: Int, index: Int) {
         let content = UNMutableNotificationContent()
         content.title = "What did you do?"
-        content.body = "Tap to log the last hour"
+        content.body = "Tap to log your time"
         content.sound = .default
         content.categoryIdentifier = categoryIdentifier
         
         var dateComponents = DateComponents()
         dateComponents.hour = hour
-        dateComponents.minute = 0
+        dateComponents.minute = minute
         
         let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
         let request = UNNotificationRequest(
-            identifier: "hourly-\(hour)",
+            identifier: "prompt-\(index)-\(hour)-\(minute)",
             content: content,
             trigger: trigger
         )

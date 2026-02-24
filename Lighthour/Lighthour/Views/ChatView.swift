@@ -17,6 +17,7 @@ struct ChatView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Entry.timestamp, order: .reverse) private var entries: [Entry]
     @Query(sort: \CustomCategory.sortOrder) private var categories: [CustomCategory]
+    @Query(sort: \JournalEntry.createdAt, order: .reverse) private var journalEntries: [JournalEntry]
     
     @State private var messages: [ChatMessage] = []
     @State private var inputText: String = ""
@@ -140,7 +141,7 @@ struct ChatView: View {
         isLoading = true
         
         Task {
-            let response = await LLMService.shared.chat(query: query, entries: Array(entries), categories: Array(categories))
+            let response = await LLMService.shared.chat(query: query, entries: Array(entries), categories: Array(categories), journalEntries: Array(journalEntries))
             await MainActor.run {
                 // Handle tool calls
                 if let toolCall = response.toolCall {
@@ -202,16 +203,27 @@ struct MessageRow: View {
                 .textCase(.uppercase)
                 .tracking(0.5)
             
-            Text(message.content)
-                .font(.system(size: 15))
-                .foregroundStyle(message.role == .system ? .secondary : .primary)
+            if message.role == .assistant {
+                // Render markdown for assistant messages
+                if let attributedString = try? AttributedString(markdown: message.content, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)) {
+                    Text(attributedString)
+                        .font(.system(size: 15))
+                } else {
+                    Text(message.content)
+                        .font(.system(size: 15))
+                }
+            } else {
+                Text(message.content)
+                    .font(.system(size: 15))
+                    .foregroundStyle(message.role == .system ? .secondary : .primary)
+            }
         }
     }
     
     private func labelForRole(_ role: ChatMessage.Role) -> String {
         switch role {
         case .user: return "You"
-        case .assistant: return "Lighthour"
+        case .assistant: return "Lighthouse"
         case .system: return "System"
         }
     }

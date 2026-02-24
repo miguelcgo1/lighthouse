@@ -5,6 +5,7 @@ struct EditEntrySheet: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \CustomCategory.sortOrder) private var categories: [CustomCategory]
+    @Query private var settingsArray: [Settings]
     
     let entry: Entry?
     let onSave: ((Entry) -> Void)?
@@ -13,6 +14,10 @@ struct EditEntrySheet: View {
     @State private var selectedCategoryName: String = "Work"
     @State private var selectedCategoryColor: String = "blue"
     @State private var selectedDate: Date = Date()
+    
+    private var settings: Settings? {
+        settingsArray.first
+    }
     
     init(entry: Entry? = nil, onSave: ((Entry) -> Void)? = nil) {
         self.entry = entry
@@ -137,13 +142,15 @@ struct EditEntrySheet: View {
     }
     
     private func save() {
+        let savedEntry: Entry
+        
         if let entry = entry {
             // Edit existing
             entry.rawText = text
             entry.categoryName = selectedCategoryName
             entry.categoryColor = selectedCategoryColor
             entry.timestamp = selectedDate
-            onSave?(entry)
+            savedEntry = entry
         } else {
             // Create new
             let newEntry = Entry(
@@ -153,9 +160,44 @@ struct EditEntrySheet: View {
                 categoryColor: selectedCategoryColor
             )
             modelContext.insert(newEntry)
-            onSave?(newEntry)
+            savedEntry = newEntry
         }
+        
+        // Sync to connected calendars
+        syncToCalendars(entry: savedEntry)
+        
+        onSave?(savedEntry)
         dismiss()
+    }
+    
+    private func syncToCalendars(entry: Entry) {
+        guard let settings = settings else { return }
+        
+        // Sync to Apple Calendar if connected
+        if settings.isAppleCalendarConnected, let calendarId = settings.appleCalendarId {
+            Task {
+                _ = AppleCalendarService.shared.createEvent(
+                    title: entry.categoryName,
+                    description: entry.rawText,
+                    startDate: entry.timestamp,
+                    categoryName: entry.categoryName,
+                    calendarId: calendarId
+                )
+            }
+        }
+        
+        // Sync to Google Calendar if connected
+        if settings.isGoogleCalendarConnected, let calendarId = settings.googleCalendarId {
+            Task {
+                _ = await GoogleCalendarService.shared.createEvent(
+                    title: entry.categoryName,
+                    description: entry.rawText,
+                    startDate: entry.timestamp,
+                    categoryName: entry.categoryName,
+                    calendarId: calendarId
+                )
+            }
+        }
     }
 }
 

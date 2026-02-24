@@ -1,12 +1,6 @@
 import Foundation
 import SwiftData
 
-enum CalendarType: String, Codable {
-    case none
-    case apple
-    case google
-}
-
 @Model
 final class QuietBlock {
     var id: UUID
@@ -26,8 +20,9 @@ final class Settings {
     var startHour: Int
     var endHour: Int
     var isNotificationsEnabled: Bool
-    var notificationFrequency: Int
-    var calendarType: CalendarType
+    var notificationFrequencyMinutes: Int
+    var isAppleCalendarConnected: Bool
+    var isGoogleCalendarConnected: Bool
     var appleCalendarId: String?
     var googleCalendarId: String?
     @Relationship(deleteRule: .cascade) var quietBlocks: [QuietBlock]
@@ -36,8 +31,9 @@ final class Settings {
         startHour: Int = 6,
         endHour: Int = 23,
         isNotificationsEnabled: Bool = false,
-        notificationFrequency: Int = 1,
-        calendarType: CalendarType = .none,
+        notificationFrequencyMinutes: Int = 60,
+        isAppleCalendarConnected: Bool = false,
+        isGoogleCalendarConnected: Bool = false,
         appleCalendarId: String? = nil,
         googleCalendarId: String? = nil,
         quietBlocks: [QuietBlock] = []
@@ -46,8 +42,9 @@ final class Settings {
         self.startHour = startHour
         self.endHour = endHour
         self.isNotificationsEnabled = isNotificationsEnabled
-        self.notificationFrequency = notificationFrequency
-        self.calendarType = calendarType
+        self.notificationFrequencyMinutes = notificationFrequencyMinutes
+        self.isAppleCalendarConnected = isAppleCalendarConnected
+        self.isGoogleCalendarConnected = isGoogleCalendarConnected
         self.appleCalendarId = appleCalendarId
         self.googleCalendarId = googleCalendarId
         self.quietBlocks = quietBlocks
@@ -65,4 +62,14 @@ final class Settings {
         }
         return false
     }
+    
+    static let frequencyOptions: [(label: String, minutes: Int)] = [
+        ("15 min", 15),
+        ("30 min", 30),
+        ("45 min", 45),
+        ("1 hour", 60),
+        ("90 min", 90),
+        ("2 hours", 120),
+        ("3 hours", 180)
+    ]
 }

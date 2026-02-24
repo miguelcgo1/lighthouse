@@ -7,7 +7,7 @@ final class GoogleCalendarService: NSObject, ObservableObject {
     @Published var isSignedIn: Bool = false
     private var accessToken: String?
     private var refreshToken: String?
-    private let calendarName = "Lighthour"
+    private let calendarName = "Lighthouse"
     
     // Configure these in Google Cloud Console
     private let clientId = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"

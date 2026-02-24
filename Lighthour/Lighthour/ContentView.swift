@@ -10,10 +10,12 @@ struct ContentView: View {
                     .tag(0)
                 AnalyticsView()
                     .tag(1)
-                SettingsView()
+                JournalView()
                     .tag(2)
-                ChatView()
+                SettingsView()
                     .tag(3)
+                ChatView()
+                    .tag(4)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             
@@ -24,11 +26,14 @@ struct ContentView: View {
                 TabButton(title: "Analytics", isSelected: selectedTab == 1) {
                     selectedTab = 1
                 }
-                TabButton(title: "Settings", isSelected: selectedTab == 2) {
+                TabButton(title: "Journal", isSelected: selectedTab == 2) {
                     selectedTab = 2
                 }
-                TabButton(title: "Ask", isSelected: selectedTab == 3) {
+                TabButton(title: "Settings", isSelected: selectedTab == 3) {
                     selectedTab = 3
+                }
+                TabButton(title: "Ask", isSelected: selectedTab == 4) {
+                    selectedTab = 4
                 }
             }
             .padding(.horizontal, 16)

@@ -75,34 +75,33 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             return
         }
         
-        var success = false
+        var synced = false
         
-        switch settings.calendarType {
-        case .apple:
-            if let calendarId = settings.appleCalendarId {
-                success = AppleCalendarService.shared.createEvent(
-                    title: entry.calendarTitle ?? entry.rawText,
-                    description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
-                    startDate: entry.timestamp,
-                    categoryName: entry.categoryName,
-                    calendarId: calendarId
-                )
-            }
-        case .google:
-            if let calendarId = settings.googleCalendarId {
-                success = await GoogleCalendarService.shared.createEvent(
-                    title: entry.calendarTitle ?? entry.rawText,
-                    description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
-                    startDate: entry.timestamp,
-                    categoryName: entry.categoryName,
-                    calendarId: calendarId
-                )
-            }
-        case .none:
-            return
+        // Sync to Apple Calendar if connected
+        if settings.isAppleCalendarConnected, let calendarId = settings.appleCalendarId {
+            let success = AppleCalendarService.shared.createEvent(
+                title: entry.calendarTitle ?? entry.rawText,
+                description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
+                startDate: entry.timestamp,
+                categoryName: entry.categoryName,
+                calendarId: calendarId
+            )
+            if success { synced = true }
         }
         
-        if success {
+        // Sync to Google Calendar if connected
+        if settings.isGoogleCalendarConnected, let calendarId = settings.googleCalendarId {
+            let success = await GoogleCalendarService.shared.createEvent(
+                title: entry.calendarTitle ?? entry.rawText,
+                description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
+                startDate: entry.timestamp,
+                categoryName: entry.categoryName,
+                calendarId: calendarId
+            )
+            if success { synced = true }
+        }
+        
+        if synced {
             entry.isSyncedToCalendar = true
             try? context.save()
         }

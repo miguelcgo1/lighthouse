@@ -1,22 +1,40 @@
-# Xcode
-*.xcodeproj/project.xcworkspace/
-*.xcodeproj/xcuserdata/
-*.xcworkspace/xcuserdata/
+# Xcode user data
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+
+# Build products
+build/
 DerivedData/
-*.hmap
 *.ipa
 *.dSYM.zip
 *.dSYM
 
-# Config with API key
-Config.swift
-
-# macOS
-.DS_Store
-
-# CocoaPods
+# CocoaPods / SPM
 Pods/
-
-# Swift Package Manager
 .build/
-.swiftpm/
+Package.resolved
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# OS files
+.DS_Store
+*.swp
+*~
+
+# SECURITY - API Keys and secrets
+# If you have a Config.swift with hardcoded API keys, consider:
+# 1. Using environment variables
+# 2. Or add: Config.swift (but then collaborators need to create their own)
+
+# Provisioning profiles and certificates
+*.mobileprovision
+*.p12
+*.cer
+
+# Archives
+*.xcarchive

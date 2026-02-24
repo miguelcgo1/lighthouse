@@ -7,54 +7,62 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		001 /* LighthourApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101 /* LighthourApp.swift */; };
-		002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102 /* ContentView.swift */; };
-		003 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103 /* Entry.swift */; };
-		004 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104 /* Settings.swift */; };
-		005 /* WeeklyReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 105 /* WeeklyReportView.swift */; };
-		006 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106 /* SettingsView.swift */; };
-		007 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107 /* ChatView.swift */; };
-		008 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108 /* NotificationService.swift */; };
-		009 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109 /* KeychainService.swift */; };
-		010 /* LLMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110 /* LLMService.swift */; };
-		011 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114 /* SignInView.swift */; };
-		012 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112 /* AppDelegate.swift */; };
-		013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113 /* Assets.xcassets */; };
-		014 /* CustomCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115 /* CustomCategory.swift */; };
-		015 /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116 /* AnalyticsView.swift */; };
-		016 /* EditEntrySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117 /* EditEntrySheet.swift */; };
-		49699A2E2F4D8D290021E45B /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A2D2F4D8D290021E45B /* Config.swift */; };
-		49699A302F4D8D730021E45B /* AppleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A2F2F4D8D730021E45B /* AppleCalendarService.swift */; };
-		49699A322F4D8D790021E45B /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A312F4D8D790021E45B /* AuthService.swift */; };
-		49699A342F4D8D850021E45B /* GoogleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49699A332F4D8D850021E45B /* GoogleCalendarService.swift */; };
+		B001 /* LighthourApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* LighthourApp.swift */; };
+		B002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002 /* ContentView.swift */; };
+		B003 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003 /* AppDelegate.swift */; };
+		B004 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004 /* Config.swift */; };
+		B005 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005 /* Entry.swift */; };
+		B006 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006 /* Settings.swift */; };
+		B007 /* CustomCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007 /* CustomCategory.swift */; };
+		B008 /* JournalEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F008 /* JournalEntry.swift */; };
+		B009 /* WeeklyReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F009 /* WeeklyReportView.swift */; };
+		B010 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* SettingsView.swift */; };
+		B011 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011 /* ChatView.swift */; };
+		B012 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012 /* SignInView.swift */; };
+		B013 /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* AnalyticsView.swift */; };
+		B014 /* EditEntrySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014 /* EditEntrySheet.swift */; };
+		B015 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015 /* JournalView.swift */; };
+		B016 /* JournalEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F016 /* JournalEditorView.swift */; };
+		B017 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F017 /* NotificationService.swift */; };
+		B018 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F018 /* KeychainService.swift */; };
+		B019 /* LLMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F019 /* LLMService.swift */; };
+		B020 /* AppleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020 /* AppleCalendarService.swift */; };
+		B021 /* GoogleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F021 /* GoogleCalendarService.swift */; };
+		B022 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022 /* AuthService.swift */; };
+		B023 /* MediaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F023 /* MediaService.swift */; };
+		B024 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F024 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		100 /* Lighthour.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lighthour.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		101 /* LighthourApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LighthourApp.swift; sourceTree = "<group>"; };
-		102 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		103 /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
-		104 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
-		105 /* WeeklyReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyReportView.swift; sourceTree = "<group>"; };
-		106 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		107 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
-		108 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
-		109 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
-		110 /* LLMService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMService.swift; sourceTree = "<group>"; };
-		112 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		113 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		114 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
-		115 /* CustomCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCategory.swift; sourceTree = "<group>"; };
-		116 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
-		117 /* EditEntrySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEntrySheet.swift; sourceTree = "<group>"; };
-		49699A2D2F4D8D290021E45B /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
-		49699A2F2F4D8D730021E45B /* AppleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleCalendarService.swift; sourceTree = "<group>"; };
-		49699A312F4D8D790021E45B /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
-		49699A332F4D8D850021E45B /* GoogleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleCalendarService.swift; sourceTree = "<group>"; };
+		F000 /* Lighthour.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lighthour.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F001 /* LighthourApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LighthourApp.swift; sourceTree = "<group>"; };
+		F002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F003 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		F004 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		F005 /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
+		F006 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		F007 /* CustomCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCategory.swift; sourceTree = "<group>"; };
+		F008 /* JournalEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEntry.swift; sourceTree = "<group>"; };
+		F009 /* WeeklyReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyReportView.swift; sourceTree = "<group>"; };
+		F010 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F011 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		F012 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		F013 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
+		F014 /* EditEntrySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEntrySheet.swift; sourceTree = "<group>"; };
+		F015 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
+		F016 /* JournalEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEditorView.swift; sourceTree = "<group>"; };
+		F017 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		F018 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		F019 /* LLMService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMService.swift; sourceTree = "<group>"; };
+		F020 /* AppleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleCalendarService.swift; sourceTree = "<group>"; };
+		F021 /* GoogleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleCalendarService.swift; sourceTree = "<group>"; };
+		F022 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		F023 /* MediaService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaService.swift; sourceTree = "<group>"; };
+		F024 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		200 /* Frameworks */ = {
+		PBXFrameworks /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -64,91 +72,87 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		300 = {
+		G000 = {
 			isa = PBXGroup;
 			children = (
-				301 /* Lighthour */,
-				302 /* Products */,
+				G001 /* Lighthour */,
+				G002 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		301 /* Lighthour */ = {
+		G001 /* Lighthour */ = {
 			isa = PBXGroup;
 			children = (
-				101 /* LighthourApp.swift */,
-				102 /* ContentView.swift */,
-				49699A2D2F4D8D290021E45B /* Config.swift */,
-				112 /* AppDelegate.swift */,
-				303 /* Models */,
-				304 /* Views */,
-				305 /* Services */,
-				306 /* Utils */,
-				113 /* Assets.xcassets */,
+				F001 /* LighthourApp.swift */,
+				F002 /* ContentView.swift */,
+				F003 /* AppDelegate.swift */,
+				F004 /* Config.swift */,
+				G003 /* Models */,
+				G004 /* Views */,
+				G005 /* Services */,
+				F024 /* Assets.xcassets */,
 			);
 			path = Lighthour;
 			sourceTree = "<group>";
 		};
-		302 /* Products */ = {
+		G002 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				100 /* Lighthour.app */,
+				F000 /* Lighthour.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		303 /* Models */ = {
+		G003 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				103 /* Entry.swift */,
-				104 /* Settings.swift */,
-				115 /* CustomCategory.swift */,
+				F005 /* Entry.swift */,
+				F006 /* Settings.swift */,
+				F007 /* CustomCategory.swift */,
+				F008 /* JournalEntry.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
 		};
-		304 /* Views */ = {
+		G004 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				105 /* WeeklyReportView.swift */,
-				106 /* SettingsView.swift */,
-				107 /* ChatView.swift */,
-				114 /* SignInView.swift */,
-				116 /* AnalyticsView.swift */,
-				117 /* EditEntrySheet.swift */,
+				F009 /* WeeklyReportView.swift */,
+				F010 /* SettingsView.swift */,
+				F011 /* ChatView.swift */,
+				F012 /* SignInView.swift */,
+				F013 /* AnalyticsView.swift */,
+				F014 /* EditEntrySheet.swift */,
+				F015 /* JournalView.swift */,
+				F016 /* JournalEditorView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
 		};
-		305 /* Services */ = {
+		G005 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				108 /* NotificationService.swift */,
-				109 /* KeychainService.swift */,
-				49699A2F2F4D8D730021E45B /* AppleCalendarService.swift */,
-				49699A312F4D8D790021E45B /* AuthService.swift */,
-				110 /* LLMService.swift */,
-				49699A332F4D8D850021E45B /* GoogleCalendarService.swift */,
+				F017 /* NotificationService.swift */,
+				F018 /* KeychainService.swift */,
+				F019 /* LLMService.swift */,
+				F020 /* AppleCalendarService.swift */,
+				F021 /* GoogleCalendarService.swift */,
+				F022 /* AuthService.swift */,
+				F023 /* MediaService.swift */,
 			);
 			path = Services;
-			sourceTree = "<group>";
-		};
-		306 /* Utils */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Utils;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		400 /* Lighthour */ = {
+		T000 /* Lighthour */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 500 /* Build configuration list for PBXNativeTarget "Lighthour" */;
+			buildConfigurationList = C000 /* Build configuration list for PBXNativeTarget "Lighthour" */;
 			buildPhases = (
-				401 /* Sources */,
-				200 /* Frameworks */,
-				402 /* Resources */,
+				PBXSources /* Sources */,
+				PBXFrameworks /* Frameworks */,
+				PBXResources /* Resources */,
 			);
 			buildRules = (
 			);
@@ -156,25 +160,25 @@
 			);
 			name = Lighthour;
 			productName = Lighthour;
-			productReference = 100 /* Lighthour.app */;
+			productReference = F000 /* Lighthour.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		600 /* Project object */ = {
+		P000 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 2600;
+				LastUpgradeCheck = 1500;
 				TargetAttributes = {
-					400 = {
+					T000 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
 			};
-			buildConfigurationList = 601 /* Build configuration list for PBXProject "Lighthour" */;
+			buildConfigurationList = C001 /* Build configuration list for PBXProject "Lighthour" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -182,58 +186,62 @@
 				en,
 				Base,
 			);
-			mainGroup = 300;
-			productRefGroup = 302 /* Products */;
+			mainGroup = G000;
+			productRefGroup = G002 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				400 /* Lighthour */,
+				T000 /* Lighthour */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		402 /* Resources */ = {
+		PBXResources /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				013 /* Assets.xcassets in Resources */,
+				B024 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		401 /* Sources */ = {
+		PBXSources /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				001 /* LighthourApp.swift in Sources */,
-				002 /* ContentView.swift in Sources */,
-				003 /* Entry.swift in Sources */,
-				004 /* Settings.swift in Sources */,
-				005 /* WeeklyReportView.swift in Sources */,
-				006 /* SettingsView.swift in Sources */,
-				49699A2E2F4D8D290021E45B /* Config.swift in Sources */,
-				007 /* ChatView.swift in Sources */,
-				49699A302F4D8D730021E45B /* AppleCalendarService.swift in Sources */,
-				008 /* NotificationService.swift in Sources */,
-				009 /* KeychainService.swift in Sources */,
-				010 /* LLMService.swift in Sources */,
-				011 /* SignInView.swift in Sources */,
-				014 /* CustomCategory.swift in Sources */,
-				015 /* AnalyticsView.swift in Sources */,
-				016 /* EditEntrySheet.swift in Sources */,
-				49699A322F4D8D790021E45B /* AuthService.swift in Sources */,
-				49699A342F4D8D850021E45B /* GoogleCalendarService.swift in Sources */,
-				012 /* AppDelegate.swift in Sources */,
+				B001 /* LighthourApp.swift in Sources */,
+				B002 /* ContentView.swift in Sources */,
+				B003 /* AppDelegate.swift in Sources */,
+				B004 /* Config.swift in Sources */,
+				B005 /* Entry.swift in Sources */,
+				B006 /* Settings.swift in Sources */,
+				B007 /* CustomCategory.swift in Sources */,
+				B008 /* JournalEntry.swift in Sources */,
+				B009 /* WeeklyReportView.swift in Sources */,
+				B010 /* SettingsView.swift in Sources */,
+				B011 /* ChatView.swift in Sources */,
+				B012 /* SignInView.swift in Sources */,
+				B013 /* AnalyticsView.swift in Sources */,
+				B014 /* EditEntrySheet.swift in Sources */,
+				B015 /* JournalView.swift in Sources */,
+				B016 /* JournalEditorView.swift in Sources */,
+				B017 /* NotificationService.swift in Sources */,
+				B018 /* KeychainService.swift in Sources */,
+				B019 /* LLMService.swift in Sources */,
+				B020 /* AppleCalendarService.swift in Sources */,
+				B021 /* GoogleCalendarService.swift in Sources */,
+				B022 /* AuthService.swift in Sources */,
+				B023 /* MediaService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		700 /* Debug */ = {
+		BC00 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -292,13 +300,12 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
 		};
-		701 /* Release */ = {
+		BC01 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -350,13 +357,12 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		702 /* Debug */ = {
+		BC02 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -365,8 +371,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "reading from calendars";
-				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "writign to calendars";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "To sync your time entries to your calendar";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "To create calendar events for your time entries";
+				INFOPLIST_KEY_NSCameraUsageDescription = "To capture photos and videos for journal entries";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To record voice notes for journal entries";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "To attach photos to journal entries";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -377,15 +386,15 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lighthour.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mglezfdez.lighthouse;
+				PRODUCT_NAME = Lighthouse;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		703 /* Release */ = {
+		BC03 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -394,8 +403,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "reading from calendars";
-				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "writign to calendars";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "To sync your time entries to your calendar";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "To create calendar events for your time entries";
+				INFOPLIST_KEY_NSCameraUsageDescription = "To capture photos and videos for journal entries";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To record voice notes for journal entries";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "To attach photos to journal entries";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -406,8 +418,8 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lighthour.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mglezfdez.lighthouse;
+				PRODUCT_NAME = Lighthouse;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -417,25 +429,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		500 /* Build configuration list for PBXNativeTarget "Lighthour" */ = {
+		C000 /* Build configuration list for PBXNativeTarget "Lighthour" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				702 /* Debug */,
-				703 /* Release */,
+				BC02 /* Debug */,
+				BC03 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		601 /* Build configuration list for PBXProject "Lighthour" */ = {
+		C001 /* Build configuration list for PBXProject "Lighthour" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				700 /* Debug */,
-				701 /* Release */,
+				BC00 /* Debug */,
+				BC01 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 600 /* Project object */;
+	rootObject = P000 /* Project object */;
 }

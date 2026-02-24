@@ -84,16 +84,15 @@ struct SettingsView: View {
                     
                     SettingsRow(label: "Frequency") {
                         Picker("", selection: Binding(
-                            get: { settings.notificationFrequency },
+                            get: { settings.notificationFrequencyMinutes },
                             set: { 
-                                settings.notificationFrequency = $0
+                                settings.notificationFrequencyMinutes = $0
                                 rescheduleNotifications()
                             }
                         )) {
-                            Text("Every hour").tag(1)
-                            Text("Every 2 hours").tag(2)
-                            Text("Every 3 hours").tag(3)
-                            Text("Every 4 hours").tag(4)
+                            ForEach(Settings.frequencyOptions, id: \.minutes) { option in
+                                Text(option.label).tag(option.minutes)
+                            }
                         }
                         .labelsHidden()
                         .tint(.primary)
@@ -172,34 +171,33 @@ struct SettingsView: View {
                 SettingsSection(title: "Calendar") {
                     CalendarOptionRow(
                         title: "Apple Calendar",
-                        isConnected: settings.calendarType == .apple,
+                        isConnected: settings.isAppleCalendarConnected,
                         onConnect: {
                             Task {
                                 let granted = await AppleCalendarService.shared.requestAccess()
                                 if granted {
                                     if let calId = AppleCalendarService.shared.findOrCreateCalendar() {
-                                        settings.calendarType = .apple
+                                        settings.isAppleCalendarConnected = true
                                         settings.appleCalendarId = calId
-                                        settings.googleCalendarId = nil
                                     }
                                 }
                             }
                         },
                         onDisconnect: {
-                            settings.calendarType = .none
+                            settings.isAppleCalendarConnected = false
                             settings.appleCalendarId = nil
                         }
                     )
                     
                     CalendarOptionRow(
                         title: "Google Calendar",
-                        isConnected: settings.calendarType == .google,
+                        isConnected: settings.isGoogleCalendarConnected,
                         onConnect: {
                             showingGoogleAuth = true
                         },
                         onDisconnect: {
                             googleService.signOut()
-                            settings.calendarType = .none
+                            settings.isGoogleCalendarConnected = false
                             settings.googleCalendarId = nil
                         }
                     )
@@ -215,9 +213,8 @@ struct SettingsView: View {
                 if success {
                     Task {
                         if let calId = await googleService.findOrCreateCalendar() {
-                            settings.calendarType = .google
+                            settings.isGoogleCalendarConnected = true
                             settings.googleCalendarId = calId
-                            settings.appleCalendarId = nil
                         }
                     }
                 }
@@ -255,7 +252,7 @@ struct SettingsView: View {
         NotificationService.shared.scheduleNotifications(
             startHour: settings.startHour,
             endHour: settings.endHour,
-            frequency: settings.notificationFrequency,
+            frequencyMinutes: settings.notificationFrequencyMinutes,
             quietBlocks: settings.quietBlocks
         )
     }

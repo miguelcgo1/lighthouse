@@ -53,7 +53,7 @@ final class LLMService {
         return parseProcessResponse(result, categories: categories)
     }
     
-    func chat(query: String, entries: [Entry], categories: [CustomCategory]) async -> ChatResponse {
+    func chat(query: String, entries: [Entry], categories: [CustomCategory], journalEntries: [JournalEntry] = []) async -> ChatResponse {
         let apiKey = Config.claudeAPIKey
         guard !apiKey.isEmpty, apiKey != "YOUR_API_KEY_HERE" else {
             return ChatResponse(message: "API key not configured.", toolCall: nil)
@@ -65,24 +65,38 @@ final class LLMService {
             return "[\(index)] \(formatter.string(from: entry.timestamp)) | \(entry.categoryName): \(entry.summary ?? entry.rawText)"
         }.joined(separator: "\n")
         
+        let journalText = journalEntries.prefix(50).map { entry in
+            let formatter = DateFormatter()
+            formatter.dateFormat = "EEE MMM d"
+            let title = entry.displayTitle
+            let preview = String(entry.content.prefix(200))
+            let mediaCount = entry.mediaAttachments.count
+            let mediaInfo = mediaCount > 0 ? " [\(mediaCount) media attachments]" : ""
+            return "- \(formatter.string(from: entry.createdAt)): \"\(title)\"\(mediaInfo)\n  \(preview)"
+        }.joined(separator: "\n\n")
+        
         let categoryNames = categories.map { $0.name }.joined(separator: ", ")
         
         let prompt = """
-        You are a time tracking assistant. Here are the user's time entries (with index numbers):
+        You are a time tracking and journaling assistant. Here is the user's data:
         
-        \(entriesText.isEmpty ? "No entries yet." : entriesText)
+        TIME ENTRIES (with index numbers):
+        \(entriesText.isEmpty ? "No time entries yet." : entriesText)
+        
+        JOURNAL ENTRIES:
+        \(journalText.isEmpty ? "No journal entries yet." : journalText)
         
         Available categories: \(categoryNames)
         
         User: \(query)
         
-        If the user wants to edit an entry, respond with JSON:
+        If the user wants to edit a time entry, respond with JSON:
         {"action": "edit", "index": <entry_index>, "newCategory": "<category_name>", "newText": "<optional_new_text>"}
         
-        If the user wants to delete an entry, respond with JSON:
+        If the user wants to delete a time entry, respond with JSON:
         {"action": "delete", "index": <entry_index>}
         
-        Otherwise, just respond with a helpful text answer about their time data.
+        Otherwise, just respond with a helpful text answer about their time data or journal entries. You can reference and discuss their journal entries, provide insights, or answer questions about their recorded thoughts and activities.
         """
         
         let body: [String: Any] = [
