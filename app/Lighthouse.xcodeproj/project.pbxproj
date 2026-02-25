@@ -31,7 +31,39 @@
 		B022 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022 /* AuthService.swift */; };
 		B023 /* MediaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F023 /* MediaService.swift */; };
 		B024 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F024 /* Assets.xcassets */; };
+		B025 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F025 /* WidgetData.swift */; };
+		W001 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FW01 /* WidgetKit.framework */; };
+		W002 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FW02 /* SwiftUI.framework */; };
+		W003 /* LighthouseWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FW03 /* LighthouseWidgetBundle.swift */; };
+		W004 /* LighthouseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FW04 /* LighthouseWidget.swift */; };
+		W005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FW05 /* Assets.xcassets */; };
+		W006 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F025 /* WidgetData.swift */; };
+		W007 /* LighthouseWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FW00 /* LighthouseWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CIP01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = P000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T001;
+			remoteInfo = LighthouseWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EMBED01 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				W007 /* LighthouseWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		F000 /* Lighthouse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lighthouse.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -59,6 +91,16 @@
 		F022 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
 		F023 /* MediaService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaService.swift; sourceTree = "<group>"; };
 		F024 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F025 /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
+		F026 /* Lighthouse.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Lighthouse.entitlements; sourceTree = "<group>"; };
+		FW00 /* LighthouseWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LighthouseWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FW01 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		FW02 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		FW03 /* LighthouseWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LighthouseWidgetBundle.swift; sourceTree = "<group>"; };
+		FW04 /* LighthouseWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LighthouseWidget.swift; sourceTree = "<group>"; };
+		FW05 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FW06 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FW07 /* LighthouseWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LighthouseWidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,13 +111,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		PBXFrameworksWidget /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				W002 /* SwiftUI.framework in Frameworks */,
+				W001 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		G000 = {
 			isa = PBXGroup;
 			children = (
-				G001 /* Lighthour */,
+				G001 /* Lighthouse */,
+				G006 /* Shared */,
+				G007 /* Widget */,
+				G008 /* Frameworks */,
 				G002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -87,6 +141,7 @@
 				F002 /* ContentView.swift */,
 				F003 /* AppDelegate.swift */,
 				F004 /* Config.swift */,
+				F026 /* Lighthouse.entitlements */,
 				G003 /* Models */,
 				G004 /* Views */,
 				G005 /* Services */,
@@ -98,6 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				F000 /* Lighthouse.app */,
+				FW00 /* LighthouseWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -142,6 +198,35 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		G006 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F025 /* WidgetData.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		G007 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				FW03 /* LighthouseWidgetBundle.swift */,
+				FW04 /* LighthouseWidget.swift */,
+				FW05 /* Assets.xcassets */,
+				FW06 /* Info.plist */,
+				FW07 /* LighthouseWidgetExtension.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		G008 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FW01 /* WidgetKit.framework */,
+				FW02 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -152,15 +237,34 @@
 				PBXSources /* Sources */,
 				PBXFrameworks /* Frameworks */,
 				PBXResources /* Resources */,
+				EMBED01 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DEP01 /* PBXTargetDependency */,
 			);
 			name = Lighthouse;
 			productName = Lighthouse;
 			productReference = F000 /* Lighthouse.app */;
 			productType = "com.apple.product-type.application";
+		};
+		T001 /* LighthouseWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C002 /* Build configuration list for PBXNativeTarget "LighthouseWidgetExtension" */;
+			buildPhases = (
+				PBXSourcesWidget /* Sources */,
+				PBXFrameworksWidget /* Frameworks */,
+				PBXResourcesWidget /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LighthouseWidgetExtension;
+			productName = LighthouseWidgetExtension;
+			productReference = FW00 /* LighthouseWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -173,6 +277,9 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					T000 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					T001 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -191,6 +298,7 @@
 			projectRoot = "";
 			targets = (
 				T000 /* Lighthouse */,
+				T001 /* LighthouseWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -201,6 +309,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				B024 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PBXResourcesWidget /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				W005 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -234,10 +350,29 @@
 				B021 /* GoogleCalendarService.swift in Sources */,
 				B022 /* AuthService.swift in Sources */,
 				B023 /* MediaService.swift in Sources */,
+				B025 /* WidgetData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PBXSourcesWidget /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				W003 /* LighthouseWidgetBundle.swift in Sources */,
+				W004 /* LighthouseWidget.swift in Sources */,
+				W006 /* WidgetData.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DEP01 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T001 /* LighthouseWidgetExtension */;
+			targetProxy = CIP01 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		BC00 /* Debug */ = {
@@ -364,8 +499,10 @@
 		BC02 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Lighthouse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -396,8 +533,10 @@
 		BC03 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Lighthouse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -425,6 +564,60 @@
 			};
 			name = Release;
 		};
+		BC04 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = Widget/LighthouseWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LighthouseWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mglezfdez.lighthouse.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = Widget/LighthouseWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LighthouseWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mglezfdez.lighthouse.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -442,6 +635,15 @@
 			buildConfigurations = (
 				BC00 /* Debug */,
 				BC01 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C002 /* Build configuration list for PBXNativeTarget "LighthouseWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC04 /* Debug */,
+				BC05 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

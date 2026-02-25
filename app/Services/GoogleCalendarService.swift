@@ -96,12 +96,13 @@ final class GoogleCalendarService: NSObject, ObservableObject {
         title: String,
         description: String,
         startDate: Date,
+        durationMinutes: Int = 60,
         categoryName: String,
         calendarId: String
     ) async -> Bool {
         guard let accessToken = accessToken else { return false }
         
-        let endDate = Calendar.current.date(byAdding: .hour, value: 1, to: startDate)!
+        let endDate = Calendar.current.date(byAdding: .minute, value: durationMinutes, to: startDate)!
         
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime]

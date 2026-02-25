@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 import PhotosUI
-import AVFoundation
+@preconcurrency import AVFoundation
 
 struct JournalEditorView: View {
     @Environment(\.modelContext) private var modelContext
@@ -890,8 +890,9 @@ class VideoRecorderModel: NSObject, ObservableObject, AVCaptureFileOutputRecordi
         session.commitConfiguration()
         
         if !session.isRunning {
-            DispatchQueue.global(qos: .background).async { [weak self] in
-                self?.session.startRunning()
+            nonisolated(unsafe) let session = self.session
+            DispatchQueue.global(qos: .background).async {
+                session.startRunning()
             }
         }
         

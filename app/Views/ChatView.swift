@@ -18,10 +18,13 @@ struct ChatView: View {
     @Query(sort: \Entry.timestamp, order: .reverse) private var entries: [Entry]
     @Query(sort: \CustomCategory.sortOrder) private var categories: [CustomCategory]
     @Query(sort: \JournalEntry.createdAt, order: .reverse) private var journalEntries: [JournalEntry]
+    @Query private var settingsArray: [Settings]
     
     @State private var messages: [ChatMessage] = []
     @State private var inputText: String = ""
     @State private var isLoading: Bool = false
+    
+    private var settings: Settings? { settingsArray.first }
     
     var body: some View {
         VStack(spacing: 0) {
@@ -173,6 +176,9 @@ struct ChatView: View {
                     entry.summary = nil
                 }
                 
+                syncEntryToCalendars(entry)
+                WidgetDataManager.shared.refreshWidget(from: modelContext)
+                
                 let systemMsg = ChatMessage(role: .system, content: "Entry updated successfully.")
                 messages.append(systemMsg)
             }
@@ -181,6 +187,7 @@ struct ChatView: View {
             if let index = toolCall.parameters["index"] as? Int, index < entries.count {
                 let entry = entries[index]
                 modelContext.delete(entry)
+                WidgetDataManager.shared.refreshWidget(from: modelContext)
                 
                 let systemMsg = ChatMessage(role: .system, content: "Entry deleted.")
                 messages.append(systemMsg)
@@ -188,6 +195,36 @@ struct ChatView: View {
             
         default:
             break
+        }
+    }
+    
+    private func syncEntryToCalendars(_ entry: Entry) {
+        guard let settings = settings else { return }
+        
+        if settings.isAppleCalendarConnected, let calendarId = settings.appleCalendarId {
+            Task {
+                _ = AppleCalendarService.shared.createEvent(
+                    title: entry.calendarTitle ?? entry.categoryName,
+                    description: entry.rawText,
+                    startDate: entry.timestamp,
+                    durationMinutes: entry.durationMinutes,
+                    categoryName: entry.categoryName,
+                    calendarId: calendarId
+                )
+            }
+        }
+        
+        if settings.isGoogleCalendarConnected, let calendarId = settings.googleCalendarId {
+            Task {
+                _ = await GoogleCalendarService.shared.createEvent(
+                    title: entry.calendarTitle ?? entry.categoryName,
+                    description: entry.rawText,
+                    startDate: entry.timestamp,
+                    durationMinutes: entry.durationMinutes,
+                    categoryName: entry.categoryName,
+                    calendarId: calendarId
+                )
+            }
         }
     }
 }

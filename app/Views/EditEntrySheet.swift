@@ -14,6 +14,9 @@ struct EditEntrySheet: View {
     @State private var selectedCategoryName: String = "Work"
     @State private var selectedCategoryColor: String = "blue"
     @State private var selectedDate: Date = Date()
+    @State private var selectedDuration: Int = 60
+    
+    private static let durationOptions = [15, 30, 45, 60, 90, 120, 180]
     
     private var settings: Settings? {
         settingsArray.first
@@ -88,6 +91,20 @@ struct EditEntrySheet: View {
                 }
             }
             
+            // Duration picker
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Duration")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .textCase(.uppercase)
+                    .tracking(0.5)
+                
+                DurationSlider(
+                    options: Self.durationOptions,
+                    selectedValue: $selectedDuration
+                )
+            }
+            
             // Time picker
             VStack(alignment: .leading, spacing: 8) {
                 Text("Time")
@@ -126,13 +143,12 @@ struct EditEntrySheet: View {
                 selectedCategoryName = entry.categoryName
                 selectedCategoryColor = entry.categoryColor
                 selectedDate = entry.timestamp
+                selectedDuration = entry.durationMinutes
             } else {
-                // Default to current hour
                 let calendar = Calendar.current
                 let hour = calendar.component(.hour, from: Date())
                 selectedDate = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()
                 
-                // Default to first category
                 if let first = categories.first {
                     selectedCategoryName = first.name
                     selectedCategoryColor = first.colorName
@@ -145,19 +161,19 @@ struct EditEntrySheet: View {
         let savedEntry: Entry
         
         if let entry = entry {
-            // Edit existing
             entry.rawText = text
             entry.categoryName = selectedCategoryName
             entry.categoryColor = selectedCategoryColor
             entry.timestamp = selectedDate
+            entry.durationMinutes = selectedDuration
             savedEntry = entry
         } else {
-            // Create new
             let newEntry = Entry(
                 timestamp: selectedDate,
                 rawText: text,
                 categoryName: selectedCategoryName,
-                categoryColor: selectedCategoryColor
+                categoryColor: selectedCategoryColor,
+                durationMinutes: selectedDuration
             )
             modelContext.insert(newEntry)
             savedEntry = newEntry
@@ -165,6 +181,7 @@ struct EditEntrySheet: View {
         
         // Sync to connected calendars
         syncToCalendars(entry: savedEntry)
+        WidgetDataManager.shared.refreshWidget(from: modelContext)
         
         onSave?(savedEntry)
         dismiss()
@@ -173,26 +190,26 @@ struct EditEntrySheet: View {
     private func syncToCalendars(entry: Entry) {
         guard let settings = settings else { return }
         
-        // Sync to Apple Calendar if connected
         if settings.isAppleCalendarConnected, let calendarId = settings.appleCalendarId {
             Task {
                 _ = AppleCalendarService.shared.createEvent(
-                    title: entry.categoryName,
+                    title: entry.calendarTitle ?? entry.categoryName,
                     description: entry.rawText,
                     startDate: entry.timestamp,
+                    durationMinutes: entry.durationMinutes,
                     categoryName: entry.categoryName,
                     calendarId: calendarId
                 )
             }
         }
         
-        // Sync to Google Calendar if connected
         if settings.isGoogleCalendarConnected, let calendarId = settings.googleCalendarId {
             Task {
                 _ = await GoogleCalendarService.shared.createEvent(
-                    title: entry.categoryName,
+                    title: entry.calendarTitle ?? entry.categoryName,
                     description: entry.rawText,
                     startDate: entry.timestamp,
+                    durationMinutes: entry.durationMinutes,
                     categoryName: entry.categoryName,
                     calendarId: calendarId
                 )
@@ -218,6 +235,49 @@ struct CategoryPill: View {
                 .cornerRadius(16)
         }
         .buttonStyle(.plain)
+    }
+}
+
+struct DurationSlider: View {
+    let options: [Int]
+    @Binding var selectedValue: Int
+    
+    private func label(for minutes: Int) -> String {
+        if minutes >= 60 {
+            let h = minutes / 60
+            let m = minutes % 60
+            return m > 0 ? "\(h)h\(m)" : "\(h)h"
+        }
+        return "\(minutes)m"
+    }
+    
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(options, id: \.self) { minutes in
+                let isSelected = selectedValue == minutes
+                
+                Button {
+                    let wasSelected = selectedValue == minutes
+                    selectedValue = minutes
+                    if !wasSelected {
+                        let generator = UIImpactFeedbackGenerator(style: .light)
+                        generator.impactOccurred()
+                    }
+                } label: {
+                    Text(label(for: minutes))
+                        .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
+                        .foregroundStyle(isSelected ? .primary : .secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(isSelected ? Color(.systemGray5) : Color.clear)
+                        .cornerRadius(6)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(3)
+        .background(Color(.systemGray6))
+        .cornerRadius(8)
     }
 }
 

@@ -50,29 +50,29 @@ struct AnalyticsView: View {
         }
     }
     
-    private var categoryHours: [(name: String, color: String, hours: Int)] {
-        var hours: [String: (color: String, count: Int)] = [:]
+    private var categoryBreakdown: [(name: String, color: String, minutes: Int)] {
+        var mins: [String: (color: String, minutes: Int)] = [:]
         for entry in filteredEntries {
-            if let existing = hours[entry.categoryName] {
-                hours[entry.categoryName] = (existing.color, existing.count + 1)
+            if let existing = mins[entry.categoryName] {
+                mins[entry.categoryName] = (existing.color, existing.minutes + entry.durationMinutes)
             } else {
-                hours[entry.categoryName] = (entry.categoryColor, 1)
+                mins[entry.categoryName] = (entry.categoryColor, entry.durationMinutes)
             }
         }
-        return hours.map { (name: $0.key, color: $0.value.color, hours: $0.value.count) }
-            .sorted { $0.hours > $1.hours }
+        return mins.map { (name: $0.key, color: $0.value.color, minutes: $0.value.minutes) }
+            .sorted { $0.minutes > $1.minutes }
     }
     
-    private var totalHours: Int {
-        filteredEntries.count
+    private var totalMinutes: Int {
+        filteredEntries.reduce(0) { $0 + $1.durationMinutes }
     }
     
-    private var previousTotalHours: Int {
-        previousPeriodEntries.count
+    private var previousTotalMinutes: Int {
+        previousPeriodEntries.reduce(0) { $0 + $1.durationMinutes }
     }
     
-    private var trend: Int {
-        totalHours - previousTotalHours
+    private var trendMinutes: Int {
+        totalMinutes - previousTotalMinutes
     }
     
     var body: some View {
@@ -95,7 +95,6 @@ struct AnalyticsView: View {
                 }
                 .padding(.top, 20)
                 
-                // Total hours with trend
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Total")
                         .font(.system(size: 11, weight: .medium))
@@ -104,23 +103,22 @@ struct AnalyticsView: View {
                         .tracking(0.5)
                     
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text("\(totalHours)h")
+                        Text(formatMinutes(totalMinutes))
                             .font(.system(size: 48, weight: .light))
                         
-                        if trend != 0 {
+                        if trendMinutes != 0 {
                             HStack(spacing: 2) {
-                                Image(systemName: trend > 0 ? "arrow.up" : "arrow.down")
+                                Image(systemName: trendMinutes > 0 ? "arrow.up" : "arrow.down")
                                     .font(.system(size: 12))
-                                Text("\(abs(trend))h")
+                                Text(formatMinutes(abs(trendMinutes)))
                                     .font(.system(size: 14))
                             }
-                            .foregroundStyle(trend > 0 ? .green : .red)
+                            .foregroundStyle(trendMinutes > 0 ? .green : .red)
                         }
                     }
                 }
                 
-                // Category breakdown
-                if !categoryHours.isEmpty {
+                if !categoryBreakdown.isEmpty {
                     VStack(alignment: .leading, spacing: 16) {
                         Text("By Category")
                             .font(.system(size: 11, weight: .medium))
@@ -128,13 +126,13 @@ struct AnalyticsView: View {
                             .textCase(.uppercase)
                             .tracking(0.5)
                         
-                        ForEach(categoryHours, id: \.name) { item in
+                        ForEach(categoryBreakdown, id: \.name) { item in
                             AnalyticsCategoryRow(
                                 name: item.name,
                                 colorName: item.color,
-                                hours: item.hours,
-                                total: totalHours,
-                                previousHours: previousHours(for: item.name)
+                                minutes: item.minutes,
+                                totalMinutes: totalMinutes,
+                                previousMinutes: previousMinutes(for: item.name)
                             )
                         }
                     }
@@ -154,24 +152,33 @@ struct AnalyticsView: View {
         .background(Color(.systemBackground))
     }
     
-    private func previousHours(for categoryName: String) -> Int {
-        previousPeriodEntries.filter { $0.categoryName == categoryName }.count
+    private func previousMinutes(for categoryName: String) -> Int {
+        previousPeriodEntries.filter { $0.categoryName == categoryName }.reduce(0) { $0 + $1.durationMinutes }
+    }
+    
+    private func formatMinutes(_ minutes: Int) -> String {
+        if minutes >= 60 {
+            let h = minutes / 60
+            let m = minutes % 60
+            return m > 0 ? "\(h)h \(m)m" : "\(h)h"
+        }
+        return "\(minutes)m"
     }
 }
 
 struct AnalyticsCategoryRow: View {
     let name: String
     let colorName: String
-    let hours: Int
-    let total: Int
-    let previousHours: Int
+    let minutes: Int
+    let totalMinutes: Int
+    let previousMinutes: Int
     
     private var percentage: Double {
-        total > 0 ? Double(hours) / Double(total) : 0
+        totalMinutes > 0 ? Double(minutes) / Double(totalMinutes) : 0
     }
     
-    private var trend: Int {
-        hours - previousHours
+    private var trendMinutes: Int {
+        minutes - previousMinutes
     }
     
     private var color: Color {
@@ -188,25 +195,34 @@ struct AnalyticsCategoryRow: View {
         }
     }
     
+    private func formatMinutes(_ m: Int) -> String {
+        if m >= 60 {
+            let h = m / 60
+            let rem = m % 60
+            return rem > 0 ? "\(h)h \(rem)m" : "\(h)h"
+        }
+        return "\(m)m"
+    }
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(name)
                     .font(.system(size: 14))
                 
-                if trend != 0 {
+                if trendMinutes != 0 {
                     HStack(spacing: 2) {
-                        Image(systemName: trend > 0 ? "arrow.up" : "arrow.down")
+                        Image(systemName: trendMinutes > 0 ? "arrow.up" : "arrow.down")
                             .font(.system(size: 10))
-                        Text("\(abs(trend))")
+                        Text(formatMinutes(abs(trendMinutes)))
                             .font(.system(size: 12))
                     }
-                    .foregroundStyle(trend > 0 ? .green : .red)
+                    .foregroundStyle(trendMinutes > 0 ? .green : .red)
                 }
                 
                 Spacer()
                 
-                Text("\(hours)h")
+                Text(formatMinutes(minutes))
                     .font(.system(size: 14, design: .monospaced))
                     .foregroundStyle(.secondary)
                 

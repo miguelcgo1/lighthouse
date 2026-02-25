@@ -59,11 +59,13 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                 entry.categoryColor = cat.colorName
             }
             entry.calendarTitle = result.calendarTitle
+            entry.durationMinutes = result.durationMinutes
             entry.isProcessedByLLM = true
         }
         
         try? context.save()
         
+        WidgetDataManager.shared.refreshWidget(from: context)
         await syncToCalendar(entry: entry, context: context)
     }
     
@@ -77,24 +79,24 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         
         var synced = false
         
-        // Sync to Apple Calendar if connected
         if settings.isAppleCalendarConnected, let calendarId = settings.appleCalendarId {
             let success = AppleCalendarService.shared.createEvent(
                 title: entry.calendarTitle ?? entry.rawText,
                 description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
                 startDate: entry.timestamp,
+                durationMinutes: entry.durationMinutes,
                 categoryName: entry.categoryName,
                 calendarId: calendarId
             )
             if success { synced = true }
         }
         
-        // Sync to Google Calendar if connected
         if settings.isGoogleCalendarConnected, let calendarId = settings.googleCalendarId {
             let success = await GoogleCalendarService.shared.createEvent(
                 title: entry.calendarTitle ?? entry.rawText,
                 description: "\(entry.summary ?? "")\n\nOriginal: \(entry.rawText)",
                 startDate: entry.timestamp,
+                durationMinutes: entry.durationMinutes,
                 categoryName: entry.categoryName,
                 calendarId: calendarId
             )

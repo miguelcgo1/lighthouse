@@ -1,6 +1,15 @@
 import SwiftUI
 import SwiftData
 
+private func formattedTotal(_ minutes: Int) -> String {
+    if minutes >= 60 {
+        let h = minutes / 60
+        let m = minutes % 60
+        return m > 0 ? "\(h)h \(m)m" : "\(h)h"
+    }
+    return "\(minutes)m"
+}
+
 struct WeeklyReportView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var entries: [Entry]
@@ -13,21 +22,21 @@ struct WeeklyReportView: View {
         return entries.filter { $0.timestamp >= startOfWeek }
     }
     
-    private var categoryHours: [(name: String, color: String, hours: Int)] {
-        var hours: [String: (color: String, count: Int)] = [:]
-        for entry in weekEntries {
-            if let existing = hours[entry.categoryName] {
-                hours[entry.categoryName] = (existing.color, existing.count + 1)
-            } else {
-                hours[entry.categoryName] = (entry.categoryColor, 1)
-            }
-        }
-        return hours.map { (name: $0.key, color: $0.value.color, hours: $0.value.count) }
-            .sorted { $0.hours > $1.hours }
+    private var totalMinutes: Int {
+        weekEntries.reduce(0) { $0 + $1.durationMinutes }
     }
     
-    private var totalHours: Int {
-        weekEntries.count
+    private var categoryBreakdown: [(name: String, color: String, minutes: Int)] {
+        var mins: [String: (color: String, minutes: Int)] = [:]
+        for entry in weekEntries {
+            if let existing = mins[entry.categoryName] {
+                mins[entry.categoryName] = (existing.color, existing.minutes + entry.durationMinutes)
+            } else {
+                mins[entry.categoryName] = (entry.categoryColor, entry.durationMinutes)
+            }
+        }
+        return mins.map { (name: $0.key, color: $0.value.color, minutes: $0.value.minutes) }
+            .sorted { $0.minutes > $1.minutes }
     }
     
     private var entriesByDay: [(date: Date, entries: [Entry])] {
@@ -50,7 +59,7 @@ struct WeeklyReportView: View {
                             .textCase(.uppercase)
                             .tracking(0.5)
                         
-                        Text("\(totalHours)h")
+                        Text(formattedTotal(totalMinutes))
                             .font(.system(size: 48, weight: .light, design: .default))
                     }
                     
@@ -68,11 +77,10 @@ struct WeeklyReportView: View {
                 }
                 .padding(.top, 20)
                 
-                // Category breakdown
-                if !categoryHours.isEmpty {
+                if !categoryBreakdown.isEmpty {
                     VStack(alignment: .leading, spacing: 16) {
-                        ForEach(categoryHours, id: \.name) { item in
-                            CategoryBarRow(name: item.name, colorName: item.color, hours: item.hours, total: totalHours)
+                        ForEach(categoryBreakdown, id: \.name) { item in
+                            CategoryBarRow(name: item.name, colorName: item.color, minutes: item.minutes, totalMinutes: totalMinutes)
                         }
                     }
                 }
@@ -85,6 +93,7 @@ struct WeeklyReportView: View {
                                 entryToEdit = entry
                             }, onDelete: { entry in
                                 modelContext.delete(entry)
+                                WidgetDataManager.shared.refreshWidget(from: modelContext)
                             })
                         }
                     }
@@ -114,11 +123,11 @@ struct WeeklyReportView: View {
 struct CategoryBarRow: View {
     let name: String
     let colorName: String
-    let hours: Int
-    let total: Int
+    let minutes: Int
+    let totalMinutes: Int
     
     private var percentage: Double {
-        total > 0 ? Double(hours) / Double(total) : 0
+        totalMinutes > 0 ? Double(minutes) / Double(totalMinutes) : 0
     }
     
     private var color: Color {
@@ -141,7 +150,7 @@ struct CategoryBarRow: View {
                 Text(name)
                     .font(.system(size: 14))
                 Spacer()
-                Text("\(hours)h")
+                Text(formattedTotal(minutes))
                     .font(.system(size: 14, design: .monospaced))
                     .foregroundStyle(.secondary)
             }
@@ -239,12 +248,16 @@ struct EntryRowView: View {
                 }
             }
             
-            // Main content
             HStack(alignment: .top, spacing: 12) {
-                Text(timeString)
-                    .font(.system(size: 13, design: .monospaced))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 36, alignment: .leading)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(timeString)
+                        .font(.system(size: 13, design: .monospaced))
+                        .foregroundStyle(.secondary)
+                    Text(entry.formattedDuration)
+                        .font(.system(size: 11, design: .monospaced))
+                        .foregroundStyle(.tertiary)
+                }
+                .frame(width: 42, alignment: .leading)
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.summary ?? entry.rawText)

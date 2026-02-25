@@ -52,6 +52,7 @@ final class AppleCalendarService {
         title: String,
         description: String,
         startDate: Date,
+        durationMinutes: Int = 60,
         categoryName: String,
         calendarId: String
     ) -> Bool {
@@ -63,7 +64,7 @@ final class AppleCalendarService {
         event.title = title
         event.notes = description
         event.startDate = startDate
-        event.endDate = Calendar.current.date(byAdding: .hour, value: 1, to: startDate)
+        event.endDate = Calendar.current.date(byAdding: .minute, value: durationMinutes, to: startDate)
         event.calendar = calendar
         
         do {

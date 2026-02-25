@@ -12,6 +12,7 @@ final class LLMService {
         let summary: String
         let categoryName: String
         let calendarTitle: String
+        let durationMinutes: Int
     }
     
     struct ToolCall {
@@ -28,13 +29,16 @@ final class LLMService {
         let categoryNames = categories.map { $0.name }.joined(separator: ", ")
         
         let prompt = """
-        The user logged what they did in the last hour: "\(rawText)"
+        The user logged what they did recently: "\(rawText)"
+        
+        Look for any mention of how long the activity took (e.g. "for 15 minutes", "spent 2 hours", "half an hour"). If the user mentions a duration, use it. If no duration is mentioned, default to 60 minutes.
         
         Respond with JSON only, no other text:
         {
           "summary": "1-2 sentence summary of the activity",
           "category": "exactly one of: \(categoryNames)",
-          "calendarTitle": "3-6 word title for calendar"
+          "calendarTitle": "3-6 word title for calendar",
+          "durationMinutes": <integer, one of: 15, 30, 45, 60, 90, 120, 180>
         }
         """
         
@@ -62,7 +66,7 @@ final class LLMService {
         let entriesText = entries.prefix(100).enumerated().map { index, entry in
             let formatter = DateFormatter()
             formatter.dateFormat = "EEE MMM d HH:mm"
-            return "[\(index)] \(formatter.string(from: entry.timestamp)) | \(entry.categoryName): \(entry.summary ?? entry.rawText)"
+            return "[\(index)] \(formatter.string(from: entry.timestamp)) (\(entry.formattedDuration)) | \(entry.categoryName): \(entry.summary ?? entry.rawText)"
         }.joined(separator: "\n")
         
         let journalText = journalEntries.prefix(50).map { entry in
@@ -139,16 +143,27 @@ final class LLMService {
     
     private func parseProcessResponse(_ text: String, categories: [CustomCategory]) -> LLMResponse? {
         guard let data = text.data(using: .utf8),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: String],
-              let summary = json["summary"],
-              let categoryStr = json["category"],
-              let calendarTitle = json["calendarTitle"] else {
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let summary = json["summary"] as? String,
+              let categoryStr = json["category"] as? String,
+              let calendarTitle = json["calendarTitle"] as? String else {
             return nil
         }
         
         let categoryName = categories.first { $0.name.lowercased() == categoryStr.lowercased() }?.name ?? categories.first?.name ?? "Work"
         
-        return LLMResponse(summary: summary, categoryName: categoryName, calendarTitle: calendarTitle)
+        let validDurations = [15, 30, 45, 60, 90, 120, 180]
+        var duration = 60
+        if let raw = json["durationMinutes"] as? Int, validDurations.contains(raw) {
+            duration = raw
+        } else if let raw = json["durationMinutes"] as? Double {
+            let rounded = Int(raw)
+            if let closest = validDurations.min(by: { abs($0 - rounded) < abs($1 - rounded) }) {
+                duration = closest
+            }
+        }
+        
+        return LLMResponse(summary: summary, categoryName: categoryName, calendarTitle: calendarTitle, durationMinutes: duration)
     }
     
     private func parseChatResponse(_ text: String) -> ChatResponse {

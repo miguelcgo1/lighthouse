@@ -11,6 +11,7 @@ final class Entry {
     var calendarTitle: String?
     var categoryName: String
     var categoryColor: String
+    var durationMinutes: Int = 60
     var isSyncedToCalendar: Bool
     var isProcessedByLLM: Bool
     
@@ -21,6 +22,7 @@ final class Entry {
         calendarTitle: String? = nil,
         categoryName: String = "Work",
         categoryColor: String = "blue",
+        durationMinutes: Int = 60,
         isSyncedToCalendar: Bool = false,
         isProcessedByLLM: Bool = false
     ) {
@@ -31,16 +33,32 @@ final class Entry {
         self.calendarTitle = calendarTitle
         self.categoryName = categoryName
         self.categoryColor = categoryColor
+        self.durationMinutes = durationMinutes
         self.isSyncedToCalendar = isSyncedToCalendar
         self.isProcessedByLLM = isProcessedByLLM
     }
     
+    var endDate: Date {
+        Calendar.current.date(byAdding: .minute, value: durationMinutes, to: timestamp) ?? timestamp
+    }
+    
+    var durationHours: Double {
+        Double(durationMinutes) / 60.0
+    }
+    
+    var formattedDuration: String {
+        if durationMinutes >= 60 {
+            let h = durationMinutes / 60
+            let m = durationMinutes % 60
+            return m > 0 ? "\(h)h \(m)m" : "\(h)h"
+        }
+        return "\(durationMinutes)m"
+    }
+    
     var hourBlock: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "h:00 a"
-        let start = Calendar.current.date(bySettingHour: Calendar.current.component(.hour, from: timestamp), minute: 0, second: 0, of: timestamp)!
-        let end = Calendar.current.date(byAdding: .hour, value: 1, to: start)!
-        return "\(formatter.string(from: start)) - \(formatter.string(from: end))"
+        formatter.dateFormat = "h:mm a"
+        return "\(formatter.string(from: timestamp)) - \(formatter.string(from: endDate))"
     }
     
     var color: Color {
